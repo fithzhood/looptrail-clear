@@ -179,7 +179,7 @@ let saveData = {};
 try { saveData = JSON.parse(localStorage.getItem('looptrail-clear') || '{}'); } catch (e) {}
 function saveBest(boardsCompleted) {
   saveData.best = Math.max(saveData.best || 0, boardsCompleted);
-    try { localStorage.setItem('looptrail-clear', JSON.stringify(saveData)); } catch (e) {}
+  try { localStorage.setItem('looptrail-clear', JSON.stringify(saveData)); } catch (e) {}
 }
 
 // ---------- state ----------
@@ -460,7 +460,7 @@ function flushCoinBatch() {
   showNotice(net >= 0 ? '🪙' : '💸',
     net > 0 ? `You gained ${net} coins` : net < 0 ? `You lost ${Math.abs(net)} coins` : 'Coins changed hands',
     `${body}\n\nPurse: ${S.coins} 🪙`,
-        () => {});
+    () => {});
 }
 
 // ---------- deck ----------
