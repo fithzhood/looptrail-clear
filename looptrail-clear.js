@@ -357,15 +357,18 @@ const CAST = {
     </g>`,
 };
 
+const drawn = name => CAST[name]();
+
 // the whole figure, standing on its own shadow
 const figure = (name, cls) =>
   `<svg class="fig f-${name}${cls ? ' ' + cls : ''}" viewBox="0 0 100 120" aria-hidden="true">` +
   `<ellipse class="ground" cx="50" cy="112" rx="31" ry="6" fill="#2a1a08" opacity=".28"/>` +
-  `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${CAST[name]()}</g></svg>`;
+  `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${drawn(name)}</g></svg>`;
+const bust = name => name === 'leech' ? '4 36 92 80' : '6 -5 88 88';
 // head and shoulders in a medallion, for panels and notices
 const portrait = name =>
-  `<span class="portrait p-${name}"><svg viewBox="${name === 'leech' ? '4 36 92 80' : '6 -5 88 88'}" aria-hidden="true">` +
-  `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${CAST[name]()}</g></svg></span>`;
+  `<span class="portrait p-${name}"><svg viewBox="${bust(name)}" aria-hidden="true">` +
+  `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${drawn(name)}</g></svg></span>`;
 
 // ---------- the things ----------
 // Same pen as the cast, on a 64x64 sheet: tiles, relics, cards and coins.
@@ -449,7 +452,7 @@ const inkSvg = (box, cls, body) =>
   `<svg class="${cls}" viewBox="${box}" aria-hidden="true"><g stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`;
 const icon = (name, cls) => THINGS[name] ? inkSvg('0 0 64 64', 'ico' + (cls ? ' ' + cls : ''), THINGS[name]) : '';
 // a face small enough to sit in a line of text
-const mini = name => inkSvg('24 2 56 62', 'ico inline', CAST[name]());
+const mini = name => inkSvg('24 2 56 62', 'ico inline', drawn(name));
 
 // marks used inside messages, swapped for drawings wherever text reaches the screen
 const MARKS = {
